@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Đăng Ký Thành Viên</title>
+    <title>Member Registration</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         .register-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); width: 400px; }
@@ -22,32 +22,32 @@
 <body>
 
     <div class="register-container">
-        <h2>Đăng Ký Thành Viên CineMan</h2>
+        <h2>CineMan Member Registration</h2>
         
-        <%-- Hiển thị thông báo lỗi từ Servlet (nếu có) --%>
+        <%-- Display error message from Servlet (if any) --%>
         <% String error = (String) request.getAttribute("error"); 
            if (error != null && !error.isEmpty()) { %>
             <div class="error-message"><%= error %></div>
         <% } %>
 
-        <%-- Form gửi dữ liệu đến MemberServlet --%>
+        <%-- Form submits data to MemberServlet --%>
         <form action="<%= request.getContextPath() %>/customer?action=register" method="POST">
-            <label for="fullname">Họ và Tên (*)</label>
-            <input type="text" id="fullname" name="fullname" placeholder="Nhập họ và tên đầy đủ" required>
+            <label for="fullname">Full Name (*)</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter full name" required>
             
-            <label for="email">Email (Dùng làm Tên đăng nhập) (*)</label>
-            <input type="email" id="email" name="email" placeholder="Ví dụ: yourname@email.com" required>
+            <label for="email">Email (Used as Username) (*)</label>
+            <input type="email" id="email" name="email" placeholder="Example: yourname@email.com" required>
             
-            <label for="phone">Số điện thoại (*)</label>
-            <input type="text" id="phone" name="phone" placeholder="Nhập số điện thoại" required>
+            <label for="phone">Phone Number (*)</label>
+            <input type="text" id="phone" name="phone" placeholder="Enter phone number" required>
 
-            <label for="password">Mật khẩu (*)</label>
-            <input type="password" id="password" name="password" placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" required>
+            <label for="password">Password (*)</label>
+            <input type="password" id="password" name="password" placeholder="Enter password (min 6 characters)" required>
             
-            <input type="submit" value="HOÀN TẤT ĐĂNG KÝ">
+            <input type="submit" value="COMPLETE REGISTRATION">
         </form>
         
-        <p style="text-align: center; margin-top: 20px;"><a href="<%= request.getContextPath() %>/index.jsp">Quay lại Trang Chủ</a></p>
+        <p style="text-align: center; margin-top: 20px;"><a href="<%= request.getContextPath() %>/index.jsp">Return to Homepage</a></p>
     </div>
 
 </body>

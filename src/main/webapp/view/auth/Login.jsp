@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Hệ Thống Quản Lý Rạp Chiếu Phim</title>
+    <title>Cinema Management System</title>
     <style>
         body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; background-color: #f4f4f4; }
         .login-box { width: 350px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: white; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
@@ -15,29 +15,29 @@
 </head>
 <body>
     <div class="login-box">
-        <h1>Đăng nhập CineMan</h1>
+        <h1>CineMan Login</h1>
         
-        <%-- Hiển thị thông báo lỗi (nếu có) --%>
+        <%-- Display error message (if any) --%>
         <% 
-            String error = (String) request.getAttribute("error");
-            if (error != null) { 
+            String errorMessage = (String) request.getAttribute("error"); // Đổi tên biến error thành errorMessage để rõ ràng hơn
+            if (errorMessage != null) { 
         %>
-            <p class="error">❌ <%= error %></p>
+            <p class="error">❌ <%= errorMessage %></p>
         <% 
             }
         %>
 
         <form action="<%= request.getContextPath() %>/LoginServlet" method="post">
-            <label for="username">Tên đăng nhập (Email/SĐT):</label><br>
+            <label for="username">Username (Email/Phone):</label><br>
             <input type="text" id="username" name="username" required><br>
 
-            <label for="password">Mật khẩu:</label><br>
+            <label for="password">Password:</label><br>
             <input type="password" id="password" name="password" required><br><br>
 
-            <input type="submit" value="Đăng Nhập">
+            <input type="submit" value="Login">
         </form>
         
-        <p>Chưa có tài khoản? <a href="RegisterView.jsp">Đăng ký thành viên</a></p>
+        <p>Don't have an account? <a href="<%= request.getContextPath() %>/view/auth/RegistrationForm.jsp">Register</a></p>
     </div>
 </body>
 </html>

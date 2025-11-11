@@ -11,6 +11,13 @@ public class Customer {
     private String role; // Mặc dù chỉ là Khách hàng, vẫn giữ thuộc tính role như trong sơ đồ
     
     public Customer() {}
+    public Customer(String name, String phone, String email) {
+        this.name = name;
+        this.phone = phone;
+        this.email = email;
+        // Các trường khác được để mặc định (null/0)
+    }
+    
 
     // --- Getters và Setters ---
     public int getId() { return id; }

@@ -1,6 +1,7 @@
 package cinemanagment.model;
 
 public class Member {
+	private int id;
 	private String username;
 	private String password;
 	private int membershipLevel;
@@ -33,4 +34,19 @@ public class Member {
 		this.membershipLevel = membershipLevel;
 	}
 
+	public int getId() {
+        return id;
+    }
+
+    // 🌟 ADD THIS SETTER METHOD TO FIX THE ERROR 🌟
+    public void setId(int id) {
+        this.id = id;
+    }
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
 }

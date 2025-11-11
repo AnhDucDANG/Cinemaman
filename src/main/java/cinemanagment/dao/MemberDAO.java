@@ -113,4 +113,31 @@ public class MemberDAO {
         }
         return member;
     }
+    
+    public Member validateLogin(String username, String password) throws SQLException {
+        Member member = null;
+        
+        try (Connection connection = DBConnect.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(LOGIN_SQL)) {
+            
+            preparedStatement.setString(1, username);
+            preparedStatement.setString(2, password); 
+
+            try (ResultSet rs = preparedStatement.executeQuery()) {
+                if (rs.next()) {
+                    member = new Member();
+                    member.setId(rs.getInt("id"));
+                    member.setUsername(rs.getString("username"));
+                    member.setMembershipLevel(rs.getString("membershipLevel"));
+                    
+                    // Lấy vai trò (role) từ kết quả JOIN với bảng Customer
+                    member.setRole(rs.getString("role")); 
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Lỗi CSDL khi xác thực đăng nhập: " + e.getMessage());
+            throw e;
+        }
+        return member;
+    }
 }
